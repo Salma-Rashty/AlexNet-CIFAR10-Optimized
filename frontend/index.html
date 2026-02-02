@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AlexNet CIFAR-10 — Classifier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>AlexNet CIFAR‑10</h1>
+      <p class="muted">Upload an image (cat, dog, car, plane, bird, deer, frog, horse, ship, truck)</p>
+    </header>
+
+    <main class="card">
+      <section id="uploadArea" class="upload-area">
+        <input id="imageInput" type="file" accept="image/*" hidden>
+        <div class="upload-inner">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Drag & drop an image here, or</div>
+          <button id="browseBtn" class="link-btn">browse</button>
+        </div>
+        <img id="preview" class="preview hidden" alt="Image preview">
+      </section>
+
+      <div class="controls">
+        <button id="predictBtn" class="primary" disabled>Predict</button>
+      </div>
+
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-row">
+          <div class="label">Prediction</div>
+          <div class="value" id="predictionLabel">—</div>
+        </div>
+        <div class="result-row">
+          <div class="label">Confidence</div>
+          <div class="value" id="confidenceLabel">—</div>
+        </div>
+        <div class="confidence-bar">
+          <div id="confidenceFill" class="confidence-fill"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">Built with Flask + PyTorch — see README for running instructions</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
